@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'org.spongepowered.gradle.vanilla' version '0.2.1-SNAPSHOT'
+}
+
+group = 'com.github.imagineforgee.common'
+version = '0.0.1'
+
+repositories {
+    mavenCentral()
+}
+
+minecraft {
+    version "1.20"
+}
+
+dependencies {
+    implementation "org.luaj:luaj-jse:3.0.1"
+    implementation "io.projectreactor:reactor-core:3.6.8"
+}
+
+def targetJavaVersion = 17
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
+    // if it is present.
+    // If you remove this line, sources will not be generated.
+    withSourcesJar()
+}
